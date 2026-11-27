@@ -2,6 +2,9 @@
 
 A KDE Plasma system tray icon for the [Ghostty](https://ghostty.org) terminal.
 
+> **macOS:** see [ghostty-tray-macos](https://github.com/Natetronn/ghostty-tray-macos), a menu-bar
+> version of this tray that uses the same profile format.
+
 | Input        | Action                                               |
 | ------------ | ---------------------------------------------------- |
 | Left click   | Open the selected profile, or toggle the quick terminal          |
