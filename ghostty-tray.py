@@ -43,7 +43,7 @@ except ImportError as exc:
     sys.exit(f"ghostty-tray: missing Python module '{exc.name}'. "
              "Install python-dbus and python-pyqt6 for the system Python.")
 
-__version__ = "0.1.4"
+__version__ = "0.1.5"
 
 APP_ID = "ghostty-tray"
 TITLE = "Ghostty Tray"
