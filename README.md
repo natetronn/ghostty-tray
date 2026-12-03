@@ -60,7 +60,7 @@ background-opacity = 1.0
 
 The menu updates automatically when files are added, renamed or edited.
 
-Two entries are always present:
+**Default** is always present; **Quick Terminal** is added on Wayland:
 
 - **Default** opens a window in the already-running Ghostty (via D-Bus), so it
   shares that instance and its quick terminal.
@@ -70,6 +70,10 @@ Two entries are always present:
 Each profile file starts a separate Ghostty instance, since Ghostty only reads
 config at startup. Each runs in its own systemd scope, so windows stay open if
 the tray stops.
+
+**Known limit:** the tray only sees whether it could start Ghostty, not whether
+Ghostty then ran. If a profile does nothing, run
+`ghostty --config-file=<path-to-profile>` in a terminal to see the error.
 
 ## Icon styles
 

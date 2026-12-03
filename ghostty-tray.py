@@ -718,9 +718,10 @@ class SelfRestarter:
     PACMAN_LOCK = Path("/var/lib/pacman/db.lck")
     MAX_WAIT = 600  # seconds to wait for a package transaction to finish
 
-    def __init__(self, app: QGuiApplication, lock: QLockFile):
+    def __init__(self, app: QGuiApplication, lock: QLockFile, settings: QSettings | None = None):
         self.app = app
         self.lock = lock
+        self.settings = settings
         self.path = Path(os.path.realpath(__file__))
         self.original = self._stat()
         self.pending = None
@@ -762,6 +763,8 @@ class SelfRestarter:
             return
         self.timer.stop()
         print("ghostty-tray: program updated, restarting", file=sys.stderr, flush=True)
+        if self.settings is not None:
+            self.settings.sync()  # execv skips Qt's teardown, so write settings out first
         self.lock.unlock()  # the new process image takes the lock again
         if os.access(self.path, os.X_OK):  # keeps the process name "ghostty-tray"
             os.execv(self.path, [str(self.path), *sys.argv[1:]])
@@ -796,7 +799,7 @@ def main() -> int:
     bus = dbus.SessionBus()
     _tray = GhosttyTray(app, bus)
     # Not under a debugger: re-exec would detach it.
-    _restarter = None if "debugpy" in sys.modules else SelfRestarter(app, lock)
+    _restarter = None if "debugpy" in sys.modules else SelfRestarter(app, lock, _tray.settings)
     print(f"ghostty-tray {__version__} started", file=sys.stderr, flush=True)
     return app.exec()
 
